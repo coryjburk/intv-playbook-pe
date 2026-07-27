@@ -13,9 +13,7 @@
 
 ---
 
-## Live Link
-
-[Intv Playbook - PE (vC)](https://coryjburk.github.io/intv-playbook-pe_vc/)
+## **▶ Live tool:** **[Intv Playbook - PE (vC)](https://coryjburk.github.io/intv-playbook-pe_vc/)**
 
 ---
 
@@ -255,3 +253,8 @@ Make sure your Track and Difficulty filters aren't contradicting each other. Res
 ---
 
 <sub>Questions, or want this playbook extended to another recruiting track? Reach out to your Eccles MBA Career Coaching team. · University of Utah · David Eccles School of Business</sub>
+
+---
+
+Developed by Cory Burk, Senior Manager, Program Management · Full-Time MBA Program · David Eccles School of Business.
+© 2026 University of Utah, David Eccles School of Business. All rights reserved.
