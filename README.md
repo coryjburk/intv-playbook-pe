@@ -1,15 +1,8 @@
-<!--
-  Full-Time MBA Program · David Eccles School of Business - Private Equity & Value Creation Interview Playbook
-  USER MANUAL (README)
-  NOTE: Replace the placeholder live URL in the "Getting Started" section
-  with your actual GitHub Pages link before publishing.
--->
-
 # Private Equity & Value Creation Interview Playbook
 
-### Full-Time MBA Program · David Eccles School of Business · University of Utah
+**Full-Time MBA Program · David Eccles School of Business · University of Utah**
 
-**User Manual & Practice Guide**
+A single-file, browser-based interview preparation tool for MBA candidates targeting **Private Equity Investment** and **Portfolio Operations / Value Creation** roles. It combines a 100-question bank, 16 strategic frameworks, executive battlecards, a red-flag library, a voice-enabled practice simulator with live speech analytics, a client-side AI evaluation engine, and a persistent readiness dashboard — with no server, no login, and no data leaving the student's browser.
 
 ---
 
@@ -17,244 +10,244 @@
 
 ---
 
-A self-service practice tool for Eccles MBA candidates preparing for private equity, investment, and portfolio operations interviews. It pairs a structured question bank with a practice simulator and a live readiness dashboard, so you can rehearse independently and see where you stand.
-
-> **100 interview questions** · **16 frameworks** · **2 battlecards** · **10 red flags** · **live readiness scoring**
-> Investment Track · Portfolio Operations Track
-
----
 
 ## Contents
 
-- [1. Welcome](#1-welcome)
-- [2. Getting Started](#2-getting-started)
-- [3. Touring the Interface](#3-touring-the-interface)
-- [4. The Question Bank](#4-the-question-bank)
-- [5. The Practice Simulator](#5-the-practice-simulator)
-- [6. AI Evaluation & Scoring](#6-ai-evaluation--scoring)
-- [7. The Readiness Dashboard](#7-the-readiness-dashboard)
-- [8. Frameworks, Battlecards & Red Flags](#8-frameworks-battlecards--red-flags)
-- [9. A Recommended Practice Routine](#9-a-recommended-practice-routine)
-- [10. FAQ & Troubleshooting](#10-faq--troubleshooting)
+1. [What's Inside](#whats-inside)
+2. [Quick Start](#quick-start)
+3. [User Manual](#user-manual)
+   - [Home / Cockpit](#home--cockpit)
+   - [Question Bank](#question-bank)
+   - [Practice Simulator](#practice-simulator)
+   - [AI Evaluation & Scoring](#ai-evaluation--scoring)
+   - [Strategic Frameworks](#strategic-frameworks)
+   - [Interview Battlecards](#interview-battlecards)
+   - [Deal Team Red Flags](#deal-team-red-flags)
+   - [Readiness Dashboard](#readiness-dashboard)
+   - [Voice Input Troubleshooting](#voice-input-troubleshooting)
+4. [Operational Guide](#operational-guide)
+   - [Repository Structure](#repository-structure)
+   - [Deployment (GitHub Pages)](#deployment-github-pages)
+   - [Editing & Adding Questions](#editing--adding-questions)
+   - [Editing Frameworks, Battlecards & Red Flags](#editing-frameworks-battlecards--red-flags)
+   - [How the Scoring Engine Works](#how-the-scoring-engine-works)
+   - [Progress Persistence](#progress-persistence)
+   - [Browser Support](#browser-support)
+5. [Changelog](#changelog)
+6. [Credits](#credits)
 
 ---
 
-## 1. Welcome
+## What's Inside
 
-The **Private Equity & Value Creation Interview Playbook** gives Eccles MBA candidates a technically deep, on-demand resource for the parts of PE interviews that reward repetition: three-statement mechanics, LBO math, value-creation levers, and crisp executive communication.
+| Module | Count | Purpose |
+|---|---|---|
+| Question Bank | 100 questions | 50 Investment-track + 50 Portfolio Operations-track questions across 12 competency domains and 4 difficulty tiers |
+| Strategic Frameworks | 16 | 8 Investment (LBO architecture, thesis construction, CDD, QofE, exit, etc.) + 8 Operations (100-day plan, VCP, pricing, working capital, etc.) |
+| Interview Battlecards | 2 | Rapid-reference concept, metric, and phrase sheets for each track |
+| Red Flags | 10 | The most common fatal candidate errors, each with a remediation blueprint |
+| Practice Simulator | — | Voice- or text-based mock answering with live pace/stall metrics |
+| AI Evaluation | — | Instant client-side scoring across Content, Structure, Specificity, and Delivery |
+| Readiness Dashboard | 12 domains | Best-demonstrated score per competency, persisted in the browser |
 
-It is designed to complement — not replace — the coaching your advisory team provides. Where your coaches focus on behavioral (BBI/CARL) and introduction work, this playbook is the self-service technical companion you can use any time.
-
-> [!NOTE]
-> **What you can do with it**
-> - **Study** 100 interview questions across both the Investment and Portfolio Operations tracks, each with a model answer, a technical deep-dive, and an Eccles coaching note.
-> - **Practice** out loud or by typing in the simulator, then submit your answer for an instant 0–100 evaluation.
-> - **Track** your readiness across twelve competencies and watch your overall score climb as you improve.
-
----
-
-## 2. Getting Started
-
-The playbook is a single web page. Open it in a browser and you are ready — there is nothing to install and no account to create.
-
-**Opening the tool**
-
-- **Recommended:** open the published link in **Google Chrome or Microsoft Edge** on a laptop or desktop. The full experience — including voice practice — works best there.
-- Your program will share the live URL with you. It follows the pattern `coryjburk.github.io/<playbook>`. <!-- replace with your real Pages URL -->
-- A phone or tablet works for reading and typed practice, but a laptop is the better study environment.
-
-> [!TIP]
-> **Before you start**
-> - Give yourself an uninterrupted block — a focused 30–45 minute session covering a handful of questions beats a rushed skim of many.
-> - Have a notepad or doc open if you like to draft answers before speaking them.
+Every question carries five layers: the question itself, the **target competency**, the **recruiter's strategic intent**, a **model executive answer**, a **technical deep-dive**, an **Eccles coaching note**, and the **critical red flag** to avoid.
 
 ---
 
-## 3. Touring the Interface
+## Quick Start
 
-A fixed sidebar on the left moves you between the six modules:
+**Students:** open the deployed GitHub Pages URL in **Chrome or Edge on desktop** (best voice support). No installation, no account. Your progress saves automatically in that browser.
 
-| Module | What it's for |
-| --- | --- |
-| **Home / Cockpit** | The landing page. Quick stats and two buttons that jump you straight into the Investment or Portfolio Operations question set. |
-| **Question Bank** | The core of the tool: 100 questions you can filter, expand, study, and practice. |
-| **Strategic Frameworks** | Sixteen institutional frameworks (LBO architecture, value-creation plan, due diligence, and more) you can reference while you prep. |
-| **Interview Battlecards** | Two quick-reference cards — one Investment, one Portfolio Operations — with must-know concepts, power phrases, and metrics to know cold. |
-| **Deal Team Red Flags** | Ten common ways candidates lose credibility, each paired with an Eccles remedy. |
-| **Readiness Dashboard** | Your live 0–100 readiness score across twelve competencies — saved automatically so it carries across sessions. |
+**Maintainers:** the entire application is one file — `index.html`. Clone, edit, commit; GitHub Pages redeploys automatically.
 
 ---
 
-## 4. The Question Bank
+## User Manual
 
-This is where you will spend most of your time. The bank holds **100 questions, split evenly — 50 Investment and 50 Portfolio Operations** — across twelve competency categories.
+### Home / Cockpit
 
-### Filtering
+The landing view summarizes the tool (100 questions, 16 frameworks, 2 battlecards, 10 red flags) and offers one-click entry into either track's question bank. The left navigation is always available; the red header bar stays fixed.
 
-Three dropdowns at the top narrow the list:
+### Question Bank
 
-- **Track** — All, Investment, or Portfolio Operations. Choosing a track automatically updates the Category dropdown to show only that track's categories, so you never land on an empty result.
-- **Category** — the competency area (e.g., Leveraged Buyouts, Value Creation, Board & Executive Communication).
-- **Difficulty** — Foundational, Core, Advanced, or Expert. Build up the ladder as your confidence grows.
+Three filters combine to narrow the 100 questions:
 
-### Anatomy of a question card
+- **Track** — Investment / Portfolio Operations / All. Changing the track re-populates the Category filter with that track's six domains.
+- **Category** — the 12 competency domains (e.g., Leveraged Buyouts, Value Creation, Strategic Finance).
+- **Difficulty** — Foundational, Core, Advanced, Expert.
 
-Click any question to expand it. Each card carries four tabs:
+Click any question card to expand it. Four tabs appear:
 
-| Tab | What it gives you |
-| --- | --- |
-| **Recruiter Intent** | The competency being tested and why an interviewer asks it — so you answer the real question behind the question. |
-| **Model Answer** | A concise, interview-ready response structure, plus a highlighted red flag to avoid. |
-| **Technical Deep-Dive** | The extra layer of rigor that separates a strong answer from an elite one. |
-| **Eccles Coaching Note** | A delivery tip from your advisory team on how to frame and land the point. |
+1. **Recruiter Intent** — the competency being tested and why the interviewer asks it.
+2. **Model Answer** — a spoken-style executive answer, plus the critical red flag to avoid.
+3. **Technical Deep-Dive** — the underlying mechanics one level deeper.
+4. **Eccles Coaching Note** — delivery and framing guidance.
 
-Every card also has a **Launch Interactive Practice Simulator** button, which is where the real rehearsal happens.
+The **Launch Interactive Practice Simulator** button at the bottom of each expanded card opens the practice modal for that question.
 
----
+### Practice Simulator
 
-## 5. The Practice Simulator
+The simulator supports two input modes, scored identically:
 
-The simulator gives you a clean space to answer a single question, by voice or by typing, and then have your response evaluated.
+- **Voice** — click the microphone, allow browser mic access, and speak. Your words transcribe live into the text area (you may correct them before submitting).
+- **Typing** — type your answer directly into the text area.
 
-### Voice or type
+Three live metrics update while you work:
 
-- **Type your answer** in the response box at any time. This always works, on any device, and is scored exactly the same as a spoken answer.
-- **Speak your answer** by clicking the microphone. Your speech is transcribed live into the box, and on-screen metrics track your pace (words per minute), filler words, and duration as you go.
+| Metric | Meaning | Target |
+|---|---|---|
+| Pace (WPM) | Words per minute | ~130–160 conversational |
+| Stalls | Filler/hedge words ("um," "basically," "I think") **plus** silent pauses longer than 1.8 seconds | As close to 0 as possible |
+| Duration | Elapsed answer time | Most questions: 30–90 seconds |
 
-> [!WARNING]
-> **Why the microphone sometimes says "unavailable"**
-> Browser security only allows microphone access on a secure page opened in its own tab. Voice will work on the **published `https` link, in Chrome or Edge, in a normal browser tab**.
->
-> It will **not** work if you open the file directly from your computer, or inside an embedded preview window. When that happens, the tool tells you why — and you simply **type your answer instead**. The evaluation is identical.
+Three actions are available:
 
-### Three buttons
+- **⚡ Submit for AI Evaluation** — grades your transcript instantly (see next section).
+- **Simulate Perfect Response** — loads the model answer and scores it, so you can see what a ceiling-level answer looks like against the rubric.
+- **Copy Prompt for Live AI Coach** — generates a fully-contextualized coaching prompt (question, competency, recruiter intent, your transcript, and a strict output format) that you can paste into Claude or another AI assistant for narrative feedback beyond the built-in heuristic.
 
-- **Submit for AI Evaluation** — scores your answer and updates your dashboard (see the next section).
-- **Simulate Perfect Response** — loads the model answer into the box and scores it, so you can see what a top-tier response looks like on the rubric.
-- **Copy Prompt for Live AI Coach** — generates a ready-made prompt you can paste into a live AI assistant (such as Claude or ChatGPT) for richer, conversational feedback on your specific answer.
+### AI Evaluation & Scoring
 
----
+Every submission is graded 0–100 across up to four axes:
 
-## 6. AI Evaluation & Scoring
+| Axis | Weight (quantitative Q) | Weight (qualitative Q) | What it measures |
+|---|---|---|---|
+| Content | 45% | 55% | Coverage of the framework vocabulary and key concepts the model answer relies on (fuzzy matching: plurals, tenses, typos, and synonyms all earn credit) |
+| Structure | 22% | 27% | Answer length, with the full-credit band calibrated to each question's model answer (from ~16–40 words depending on the question, up to 220), plus use of logical connectors ("because," "therefore," "which means") |
+| Specificity | 18% | — | Quantification — dollar figures, percentages, multiples — scored against the model answer's own quantitative density |
+| Delivery | 15% | 18% | Stall density (fillers, hedges, long pauses) relative to answer length |
 
-When you click **Submit for AI Evaluation**, the tool grades your answer from 0 to 100 and shows a breakdown across four axes:
+**Qualitative questions** — those whose model answer contains no numbers — are scored on three axes only; students are not penalized for failing to quantify an answer that has nothing to quantify. The feedback panel shows three bars instead of four in this case.
 
-| Axis | Weight | What it measures |
-| --- | :---: | --- |
-| **Content** | 45% | Overlap with the core frameworks and vocabulary the question expects (e.g., EBITDA, leverage, working capital, value-creation levers). |
-| **Structure** | 22% | Whether your answer sits in a strong length band (roughly 60–180 words) and uses logical connectors. |
-| **Specificity** | 18% | Quantification — dollar figures, percentages, and multiples. PE answers live on numbers. |
-| **Delivery** | 15% | Filler-word control. Frequent "um / like / basically" pulls this down. |
-
-Your overall score maps to a readiness tier:
+Scores map to readiness tiers:
 
 | Score | Tier |
-| --- | --- |
-| 90 – 100 | **Elite** |
-| 75 – 89 | **Interview Ready** |
-| 55 – 74 | **Strong** |
-| 30 – 54 | **Competitive** |
-| 0 – 29 | **Emerging** |
+|---|---|
+| 90–100 | Elite |
+| 75–89 | Interview Ready |
+| 55–74 | Strong |
+| 30–54 | Competitive |
+| 0–29 | Emerging |
 
-Below the score you will see which frameworks you **hit** (green) and which the model answer **expected** (red), plus short coaching notes drawn from your weakest axes — a concrete to-do list for your next attempt.
+The feedback panel also lists the **framework terms you hit**, the **terms the model answer expected** that you missed, and targeted **coaching notes** derived from your weakest axes.
 
-> [!IMPORTANT]
-> **Honest labeling: what the "AI Evaluation" really is**
-> The in-tool score is a fast, transparent **heuristic** — it analyzes keyword overlap, length, quantification, and filler density. It is excellent for spotting trends and self-coaching, but it is not a human interviewer and the exact number will vary slightly.
->
-> For genuine, nuanced AI feedback, use **Copy Prompt for Live AI Coach** and paste the prompt into a real AI assistant. That is the true "AI" layer; treat the on-screen score as a practice gauge, not a verdict.
+### Strategic Frameworks
 
----
+Sixteen frameworks organized by track. Select any framework in the left sub-menu to view its core mechanics and application guide. Use these as answer scaffolding — the scoring engine's vocabulary comes from the same conceptual base.
 
-## 7. The Readiness Dashboard
+### Interview Battlecards
 
-Every evaluation feeds the dashboard. Each of the twelve competency categories carries a 0–100 bar, and your **Overall PE Readiness** score is the average across all twelve.
+Two rapid-review sheets — one per track — covering must-know concepts, power phrases, metrics to know cold, and mental-math shortcuts (e.g., 2.0x MOIC over 5 years ≈ 15% IRR; 3.0x ≈ 25%). Best used in the final 48 hours before an interview.
 
-- The tool keeps your **best demonstrated score** in each category, so a quick rough attempt never erases earlier strong work.
-- Your overall tier badge (Emerging through Elite) updates the moment a category improves.
-- **Your progress saves automatically** in your browser after each evaluation, so you can close the tab and pick up where you left off on another day. A status line under the score shows when it was last updated.
-- To wipe the slate and start over, use the **Reset Dashboard to Zero** button on the dashboard. It asks for confirmation, then clears all twelve competencies and removes the saved data.
-- Aim to lift every bar above 75 (Interview Ready) before a live interview, paying special attention to the categories matching the role you are recruiting for.
+### Deal Team Red Flags
 
-> [!NOTE]
-> **About saved progress**
-> Your scores are saved in the **specific browser on the specific device** you practice on — there is no login or cloud sync. Progress carries across days on the same machine and browser, but it will not follow you to a different device or browser. Everything stays private to you.
+The ten most common fatal candidate errors (weak accounting, poor valuation logic, LBO confusion, unstructured communication, etc.), each paired with an Eccles remediation blueprint. Cross-referenced in every question card's Model Answer tab.
 
----
+### Readiness Dashboard
 
-## 8. Frameworks, Battlecards & Red Flags
+Tracks your **best demonstrated score** in each of the 12 competency domains, plus an overall average and tier badge. Progress saves automatically to the browser you're using (nothing is transmitted anywhere — see [Progress Persistence](#progress-persistence)). The **Reset Dashboard to Zero** button permanently clears saved progress after a confirmation prompt.
 
-Three reference modules round out the playbook:
+> **Note:** progress is per-browser, per-device. Practicing on a library computer will not carry over to your laptop.
 
-- **Strategic Frameworks** — sixteen institutional frameworks split across the two tracks. Use them to structure an answer when a question feels open-ended; select one from the left menu to read its core mechanics and application guidance.
-- **Interview Battlecards** — two condensed cards (Investment and Portfolio Operations) with must-know concepts, power phrases, metrics to know cold, and mental-math shortcuts. Skim these the morning of an interview.
-- **Deal Team Red Flags** — ten classic ways candidates lose credibility, each with an Eccles remedy. Read them as a pre-flight checklist of what not to do.
+### Voice Input Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Browser doesn't support live speech-to-text" | Firefox/Safari or older browser | Use **Chrome or Edge on desktop**, or type your answer — scoring is identical |
+| "Voice needs a secure https page" | Opened as a local file | Use the deployed GitHub Pages link |
+| "Embedded preview blocks microphone access" | Viewing inside an iframe/preview pane | Open the page in its **own browser tab** |
+| "Microphone permission was blocked" | Denied the browser prompt | Click the lock/mic icon in the address bar → allow → click the mic again |
+| "No microphone was found" | No mic on device | Type your answer instead |
+
+Typing is always a full-fidelity fallback — the evaluation engine scores text and voice transcripts identically.
 
 ---
 
-## 9. A Recommended Practice Routine
+## Operational Guide
 
-A simple loop that builds real readiness:
+### Repository Structure
 
-1. **Pick a lane.** Filter to the track and category that matches your target role (or your weakest dashboard bar).
-2. **Read before you rehearse.** Expand a question and read the Recruiter Intent and Model Answer tabs so you know the target.
-3. **Answer cold.** Launch the simulator and respond out loud (or typed) without looking back — this mirrors the real moment.
-4. **Submit and read the feedback.** Note your weakest axis and the missing frameworks.
-5. **Run it again.** Re-answer, working in the missing vocabulary and a number or two. Watch the score move.
-6. **Go deep occasionally.** For high-stakes questions, use Copy Prompt for Live AI Coach to get a conversational critique from a live assistant.
-7. **Check the dashboard.** End each session by glancing at which bars still sit below Interview Ready, and start there next time.
+```
+/
+├── index.html      ← the entire application (markup, CSS, data, and logic)
+└── README.md       ← this file
+```
 
----
+There is no build step, no dependencies, and no backend. All question data, frameworks, battlecards, red flags, and the scoring engine live inside `<script>` in `index.html`.
 
-## 10. FAQ & Troubleshooting
+### Deployment (GitHub Pages)
 
-<details>
-<summary><strong>The microphone won't record.</strong></summary>
+1. Repo → **Settings → Pages**.
+2. Source: **Deploy from a branch** → `main` → `/ (root)` → Save.
+3. The site publishes at `https://<org-or-user>.github.io/<repo-name>/`. Commits to `main` redeploy automatically (allow ~1 minute).
 
-Open the published `https` link in Chrome or Edge, in its own tab, and allow microphone access when prompted. Voice cannot work from a local file or an embedded preview — type your answer instead; it scores the same.
+HTTPS from GitHub Pages is required for the voice features — the Web Speech API and microphone access are blocked on `file://` pages.
 
-</details>
+### Editing & Adding Questions
 
-<details>
-<summary><strong>How do I clear my progress and start over?</strong></summary>
+All questions are registered inside `buildQuestionsDatabase()` via `addQuestion(...)`, which takes ten arguments **in this order**:
 
-Open the Readiness Dashboard and click **Reset Dashboard to Zero**. It confirms first, then clears all twelve competencies and deletes the saved data for this browser. Otherwise your progress saves automatically and persists across sessions — it will not reset on its own when you refresh or close the tab.
+| # | Parameter | Notes |
+|---|---|---|
+| 1 | `track` | `"Investment"` or `"Portfolio Operations"` — must match exactly |
+| 2 | `category` | Use the array constants, e.g. `INVESTMENT_CATEGORIES[2]`, `PORTFOLIO_CATEGORIES[0]` — never a free-typed string |
+| 3 | `difficulty` | `"Foundational"`, `"Core"`, `"Advanced"`, or `"Expert"` |
+| 4 | `question` | The interview question shown on the card |
+| 5 | `competency` | Target competency label (Recruiter Intent tab) |
+| 6 | `intent` | Why the recruiter asks it (Recruiter Intent tab) |
+| 7 | `answer` | Model spoken answer — **this text also drives the scoring rubric** (see below) |
+| 8 | `deep` | Technical deep-dive tab content |
+| 9 | `coaching` | Eccles coaching note tab content |
+| 10 | `redflag` | The critical mistake to avoid (shown in the Model Answer tab) |
 
-</details>
+**Rules when adding or editing:**
 
-<details>
-<summary><strong>My progress didn't appear on another device or browser.</strong></summary>
+- The `category` string must match a key in `COMPETENCY_DASHBOARD_STATE` exactly, or dashboard updates for that question will silently no-op. Using the array constants guarantees this.
+- The **model answer is the scoring rubric**: the engine extracts its framework vocabulary and salient terms, then grades students on coverage. Write model answers in natural spoken prose containing the terms you want students to say. Aim for 40–200 words.
+- If a model answer contains **no digits**, the question is automatically treated as qualitative (Specificity axis excluded). Include figures only where a strong answer genuinely requires them.
+- If you add questions, update the hard-coded counts in three places: the hero stat card, the hero paragraph, and the nav label ("Question Bank (100 distinct)"). Domain-count code comments are informational only.
 
-Saved progress is tied to the specific browser and device you practiced on; it does not sync across devices. Use the same browser on the same machine to see your running dashboard.
+### Editing Frameworks, Battlecards & Red Flags
 
-</details>
+- **Frameworks** — `FRAMEWORKS_DATA` object (key per framework, `title`, `tag`, `sections[]`). Adding one also requires a matching `<div class="framework-nav-item" data-fid="...">` entry in the sidebar markup.
+- **Red flags** — `RED_FLAGS_DATA` array (`id`, `name`, `desc`, `remedy`). Rendered automatically; update the hero stat card if the count changes.
+- **Battlecards** — plain HTML in the `#invest-card` and `#ops-card` panes; edit directly.
 
-<details>
-<summary><strong>The score feels approximate.</strong></summary>
+### How the Scoring Engine Works
 
-It is a transparent heuristic meant for trend-spotting and self-coaching, not precise grading. For nuanced feedback, use **Copy Prompt for Live AI Coach**.
+Entirely client-side (`evaluateResponseHeuristic()`); no API calls, no cost, no data egress.
 
-</details>
+1. **Rubric derivation** — `deriveExpectedKeywords()` scans the question's model answer for (a) *core* terms matching the `PE_FRAMEWORK_GLOSSARY` (~120 PE/finance terms) and (b) up to 10 *supporting* high-salience content words.
+2. **Fuzzy matching** — `termPresent()` credits plurals/tenses (suffix stemming), single-character typos (edit-distance-1, minimum 6 characters, with an explicit exclusion list for semantically different near-pairs), and spoken variants via `TERM_SYNONYMS` (e.g., "internal rate of return" ⇄ "irr", "add on" ⇄ "bolt-on"). Short acronyms (≤4 chars: `irr`, `pik`, `dso`) match only as whole tokens to prevent substring false positives.
+3. **Axis scores** — Content (weighted core/supporting coverage), Structure (length band calibrated to the model answer's word count, plus a connector bonus), Specificity (numeric-token count scaled to the model answer's own count — matching it earns full credit), Delivery (stall ratio). `STALL_REGEX` is the single source of truth for filler/hedge detection, shared by the live metrics panel and the final evaluation so both counts always agree. Silent pauses > 1.8 s during voice recording (`PAUSE_THRESHOLD_MS`) add to the stall count — browser speech engines strip "um/uh" from transcripts, so pauses are the measurable proxy.
+4. **Composite** — weights per the table in [AI Evaluation & Scoring](#ai-evaluation--scoring); answers under 8 words are capped at 22.
+5. **Dashboard write-through** — the question's category score updates only if the new result **beats** the stored best, then persists.
 
-<details>
-<summary><strong>Will other students see my answers or scores?</strong></summary>
+**Calibration check after any engine or content change:** run **Simulate Perfect Response** on a sample of questions in every domain. Model answers should score 90+ (Elite). If they don't, the rubric and the model answer have drifted apart.
 
-No. Everything runs privately in your own browser; your saved scores never leave your device and nothing is shared.
+### Progress Persistence
 
-</details>
+- Storage: `localStorage`, key **`eccles_pe_readiness_v1`** — namespaced and versioned to avoid collisions with the other Eccles playbooks served from the same GitHub Pages origin.
+- Payload: the 12 domain scores + an `updatedAt` ISO timestamp (surfaced as "last updated" under the dashboard).
+- Failure mode: if storage is blocked (sandboxed preview, strict privacy mode), the tool degrades gracefully to in-memory scores for the session.
+- Breaking-change policy: if the schema ever changes incompatibly, bump the key suffix (`_v2`) rather than migrating in place.
+- Privacy: no transcript, audio, score, or identifier ever leaves the browser. The only network activity is loading the page itself.
 
-<details>
-<summary><strong>A category shows no questions.</strong></summary>
+### Browser Support
 
-Make sure your Track and Difficulty filters aren't contradicting each other. Resetting all three dropdowns to "All" shows the full bank.
+| Capability | Chrome / Edge (desktop) | Safari | Firefox | Mobile |
+|---|---|---|---|---|
+| All modules, typing, scoring, dashboard | ✅ | ✅ | ✅ | ✅ |
+| Live voice transcription | ✅ | Partial | ❌ | Varies |
 
-</details>
+The tool never hard-fails without voice — it detects the limitation, explains it in plain language, and directs the student to type.
 
----
+## Changelog
 
-<sub>Questions, or want this playbook extended to another recruiting track? Reach out to your Eccles MBA Career Coaching team. · University of Utah · David Eccles School of Business</sub>
+- **v1.1** — Footer repositioned inside the content column (was rendered under the fixed header due to body flex layout); hero copy corrected to 100 questions; typo and grammar fixes in the question bank; unified stall regex so live and final counts match; scoring recalibration (structure band and specificity expectations calibrated to each model answer; qualitative questions scored on three axes) — verified by an automated test that Simulate Perfect Response scores 99–100 (Elite) on all 100 questions.
+- **v1.0** — Initial release: 100-question bank, 16 frameworks, 2 battlecards, 10 red flags, voice practice simulator with pause detection, client-side heuristic evaluation, persistent readiness dashboard.
 
----
+## Credits
 
 Developed by Cory Burk, Senior Manager, Program Management · Full-Time MBA Program · David Eccles School of Business.
 © 2026 University of Utah, David Eccles School of Business. All rights reserved.
