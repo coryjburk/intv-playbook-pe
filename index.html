@@ -1173,14 +1173,14 @@
         <div class="nav-section-title">Eccles Coaching Ecosystem</div>
         <div style="padding: 10px 12px; font-size: 12px; color: #777; line-height: 1.4;">
             Designed for institutional interview mastery at the David Eccles School of Business.
-        </div>
+       </div>
     </nav>
 
     <main>
         <div id="section-hero" class="section-container active">
             <div class="hero">
                 <h1>Private Equity Mastery.</h1>
-                <p>An institutional-grade, zero-placeholder validation matrix designed for Eccles MBA candidates targeting Investment, Operations, and Value Creation assignments. Master high-velocity communication structures built directly around 90 distinct evaluation tracks.</p>
+                <p>An institutional-grade, zero-placeholder validation matrix designed for Eccles MBA candidates targeting Investment, Operations, and Value Creation assignments. Master high-velocity communication structures built directly around 100 distinct evaluation tracks.</p>
 
                 <div class="hero-stats">
                     <div class="stat-card">
@@ -1403,6 +1403,8 @@
                 </div>
             </div>
         </div>
+
+        <footer style="margin-top:26px;font-size:12px;color:#6B6B6B;border-top:1px solid #E2E6E6;padding-top:14px">Developed by Cory Burk, Senior Manager, Program Management · Full-Time MBA Program · David Eccles School of Business.<br>© 2026 University of Utah, David Eccles School of Business. All rights reserved.</footer>
     </main>
 
     <div id="practice-modal" class="modal-overlay">
@@ -2047,7 +2049,7 @@
 
             // Domain 6: Market & Industry Analysis (6 Questions)
             addQuestion("Investment", INVESTMENT_CATEGORIES[5], "Foundational",
-                "What is fragmenting market structure, and why do private equity sponsors consider it attractive?",
+                "What is a fragmented market structure, and why do private equity sponsors consider it attractive?",
                 "Market Fragmentation Opportunity Analysis",
                 "Tests structural industry evaluation and platform scaling logic.",
                 "A fragmented market is one where no single player has significant market share. Sponsors look for these because they can buy a leading platform asset and roll up smaller competitors at lower multiples, driving value through scale and cost synergies.",
@@ -2068,7 +2070,7 @@
                 "How do you evaluate the threat of substitutes for an enterprise software asset with low apparent churn?",
                 "Substitution Risk Assessment Mechanics",
                 "Tests strategic evaluation of long-term product lock-in and replacement options.",
-                "I look beyond current low churn metrics to evaluate the total total cost of ownership of new cloud alternatives, check if customers are using internal workarounds, and monitor adoption trends among new market entrants.",
+                "I look beyond current low churn metrics to evaluate the total cost of ownership of new cloud alternatives, check if customers are using internal workarounds, and monitor adoption trends among new market entrants.",
                 "Low current churn can mask substitution risks if long contract lifecycles delay the visible adoption of alternative platforms.",
                 "Analyze competitor win-rates with new customers to spot early substitution risks before they hit legacy accounts.",
                 "Assuming low current churn guarantees long-term protection against new technology alternatives.");
@@ -2560,6 +2562,10 @@
         let inSilenceEpisode = false;
         const PAUSE_THRESHOLD_MS = 1800;
 
+        // Single source of truth for filler/hedge detection, shared by the live
+        // metrics panel and the final evaluation so the two counts always agree.
+        const STALL_REGEX = /\b(uh|um|like|ah|er|basically|essentially|kind of|sort of|you know|literally|honestly|i think|i guess|i mean)\b/gi;
+
         window.onload = function() {
             buildQuestionsDatabase();
             populateCategoryFilterDropdownPanelOptions();
@@ -2944,8 +2950,7 @@
             if (!textStr) return;
             const wordsArray = textStr.trim().split(/\s+/);
             const wordCountVal = wordsArray.length;
-            const fillerRegexPattern = /\b(uh|um|like|ah|er|so|basically|essentially|i think|i guess|i mean)\b/gi;
-            const matchesVector = textStr.match(fillerRegexPattern);
+            const matchesVector = textStr.match(STALL_REGEX);
             const fillerCount = matchesVector ? matchesVector.length : 0;
 
             // Long-pause detection: count silent gaps over the threshold once per episode.
@@ -3357,46 +3362,59 @@ Return an executable markdown response structured EXACTLY matching the formattin
             let contentScore = Math.min(100, 100 * (0.70 * coreCov + 0.30 * suppCov));
 
             // --- 2. Structure: length band + logical connectors ---
+            // Calibrate the full-credit length band to the model answer itself:
+            // a 22-word model answer means 22 words is adequate for this question.
+            const modelWC = tokenizeWords(qObj.conversational || "").filter(w => /[a-z0-9]/.test(w)).length;
+            const fullFrom = Math.max(16, Math.min(40, modelWC));
             let structureScore;
-            if (wordCount < 25) structureScore = (wordCount / 25) * 45;
-            else if (wordCount < 60) structureScore = 55 + ((wordCount - 25) / 35) * 30;
-            else if (wordCount <= 200) structureScore = 100;
+            if (wordCount < fullFrom / 2) structureScore = (wordCount / (fullFrom / 2)) * 45;
+            else if (wordCount < fullFrom) structureScore = 55 + ((wordCount - fullFrom / 2) / (fullFrom / 2)) * 45;
+            else if (wordCount <= 220) structureScore = 100;
             else if (wordCount <= 300) structureScore = 92;
             else structureScore = 78;
             const connectors = (lower.match(/\b(because|therefore|first|second|third|then|however|as a result|which means|so that|in turn|drives|impacts|leads to)\b/g) || []).length;
             structureScore = Math.min(100, structureScore + Math.min(8, connectors * 2));
 
             // --- 3. Specificity: quantitative density ---
-            const quantTokens = (text.match(/\$[\d,.]+|\b\d+(\.\d+)?%?\b|\b\d+x\b/g) || []).length;
-            let specificityScore = quantTokens === 0 ? 30 : Math.min(100, 30 + quantTokens * 22);
-
+            const QUANT_REGEX = /\$[\d,.]+|\b\d+(\.\d+)?%?\b|\b\d+x\b/g;
+            const quantTokens = (text.match(QUANT_REGEX) || []).length;
+            // Calibrate quant expectations to the model answer's own density:
+            // matching the model's number count earns full Specificity credit.
+            const modelQuant = ((qObj.conversational || "").match(QUANT_REGEX) || []).length;
+            const quantExpected = modelQuant > 0;
+            let specificityScore = quantTokens === 0 ? 30 : Math.min(100, 30 + quantTokens * (70 / Math.max(1, modelQuant)));
+            
             // --- 4. Delivery: filler, hedge, and long-pause penalty ---
-            const fillerMatches = lower.match(/\b(uh|um|like|ah|er|basically|essentially|kind of|sort of|you know|literally|honestly|i think|i guess|i mean)\b/g) || [];
+            const fillerMatches = lower.match(STALL_REGEX) || [];
             const fillerCount = fillerMatches.length + pauseCount;
             const fillerRatio = wordCount ? fillerCount / wordCount : 0;
             let deliveryScore = 100 - Math.min(65, fillerRatio * 100 * 3.2);
             if (wordCount < 15) deliveryScore = Math.min(deliveryScore, 55);
 
             // --- Weighted composite grade (0-100) ---
-            let overall = Math.round(0.45 * contentScore + 0.22 * structureScore + 0.18 * specificityScore + 0.15 * deliveryScore);
+            let overall = quantExpected
+                ? Math.round(0.45 * contentScore + 0.22 * structureScore + 0.18 * specificityScore + 0.15 * deliveryScore)
+                : Math.round(0.55 * contentScore + 0.27 * structureScore + 0.18 * deliveryScore);
             if (wordCount < 8) overall = Math.min(overall, 22); // guardrail for trivially short answers
             overall = Math.max(0, Math.min(100, overall));
             const tier = scoreToReadinessTier(overall);
 
             // --- Targeted coaching notes from the weakest axes ---
             const tips = [];
-            const axes = [["Content", contentScore], ["Structure", structureScore], ["Specificity", specificityScore], ["Delivery", deliveryScore]];
+            const axes = quantExpected
+                ? [["Content", contentScore], ["Structure", structureScore], ["Specificity", specificityScore], ["Delivery", deliveryScore]]
+                : [["Content", contentScore], ["Structure", structureScore], ["Delivery", deliveryScore]];
             const best = axes.slice().sort((a, b) => b[1] - a[1])[0];
             if (best[1] >= 80) tips.push(`Strength: your <strong>${best[0].toLowerCase()}</strong> is interview-grade — keep that.`);
             if (coreCov < 0.6 && coreMiss.length) tips.push(`Work in the core frameworks the interviewer is listening for — e.g., <strong>${coreMiss.slice(0, 3).join(", ")}</strong>.`);
-            if (specificityScore < 60) tips.push("Anchor the answer in numbers — dollar figures, %s, and multiples. PE answers live on quantification.");
-            if (wordCount < 60) tips.push(`Expand your response (you used <strong>${wordCount}</strong> words; aim for 60–180). Structure it claim → mechanism → implication.`);
+            if (quantExpected && specificityScore < 60) tips.push("Anchor the answer in numbers — dollar figures, %s, and multiples. PE answers live on quantification.");
+            if (wordCount < fullFrom) tips.push(`Expand your response (you used <strong>${wordCount}</strong> words; aim for ${fullFrom}–200). Structure it claim → mechanism → implication.`);
             else if (wordCount > 300) tips.push(`Tighten this up (<strong>${wordCount}</strong> words) — lead with the headline answer, then support it.`);
             if (fillerCount > 2) tips.push(`Cut stalls — <strong>${fillerCount}</strong> fillers, hedges ("I think", "I guess"), or long pauses detected. Replace them with a short, deliberate breath.`);
             if (tips.length === 0) tips.push("Well-rounded answer. Push for a sharper 'power move' insight to separate from the pack.");
 
             renderHeuristicFeedback({
-                overall, tier, contentScore, structureScore, specificityScore, deliveryScore,
+                overall, tier, contentScore, structureScore, specificityScore, deliveryScore, quantExpected,
                 coreHits, coreMiss, suppHits, wordCount, fillerCount, quantTokens, tips, category: qObj.category
             });
 
@@ -3443,10 +3461,10 @@ Return an executable markdown response structured EXACTLY matching the formattin
                     </div>
                 </div>
                 <div class="fb-body">
-                    <div class="fb-subscores">
+                    <div class="fb-subscores" style="${r.quantExpected ? '' : 'grid-template-columns: repeat(3, 1fr);'}">
                         ${sub("Content", r.contentScore)}
                         ${sub("Structure", r.structureScore)}
-                        ${sub("Specificity", r.specificityScore)}
+                        ${r.quantExpected ? sub("Specificity", r.specificityScore) : ''}
                         ${sub("Delivery", r.deliveryScore)}
                     </div>
                     <div class="fb-section-label">Frameworks you hit</div>
@@ -3467,5 +3485,4 @@ Return an executable markdown response structured EXACTLY matching the formattin
         }
     </script>
 
-    <footer style="margin-top:26px;font-size:12px;color:#6B6B6B;border-top:1px solid #E2E6E6;padding-top:14px">Developed by Cory Burk, Senior Manager, Program Management · Full-Time MBA Program · David Eccles School of Business.<br>© 2026 University of Utah, David Eccles School of Business. All rights reserved.</footer>
 </body></html>
